@@ -40,6 +40,8 @@ export type ProgressData = {
   cyber: Record<string, CyberResult>;
   simActive?: SimSession;
   simHistory: SimResult[];
+  /** Sessions terminées (les 12 dernières) pour reconstruire le débriefing. */
+  simArchive: SimSession[];
   confidence: Partial<Record<DomainId, number>>;
   visits: string[];
 };
@@ -75,6 +77,7 @@ const initialData = (): ProgressData => ({
   agentConfigs: [],
   cyber: {},
   simHistory: [],
+  simArchive: [],
   confidence: {},
   visits: [],
 });
@@ -100,6 +103,7 @@ function toData(s: ProgressData): ProgressData {
     cyber: s.cyber,
     simActive: s.simActive,
     simHistory: s.simHistory,
+    simArchive: s.simArchive,
     confidence: s.confidence,
     visits: s.visits,
   };
@@ -185,7 +189,7 @@ export const useProgress = create<ProgressData & Actions>()(
         if (next === active) return;
         if (next.phase === 'completed' && active.phase !== 'completed') {
           const result = computeResult(next);
-          set((s) => ({ simActive: next, simHistory: [...s.simHistory, result].slice(-50) }));
+          set((s) => ({ simActive: next, simHistory: [...s.simHistory, result].slice(-50), simArchive: [...s.simArchive.filter((x) => x.id !== next.id), next].slice(-12) }));
           return;
         }
         set({ simActive: next });

@@ -377,7 +377,7 @@ export const buildDebrief = (s: SimSession, result: SimResult): Debrief => {
     .slice(0, 3)
     .map((t) => ({
       title: t.decision.title,
-      advice: `Meilleur choix : ${t.best.map((o) => o.label).join(' + ')}. ${t.best[0]?.feedback ?? ''}`,
+      advice: `Meilleur choix : ${t.best.map((o) => o.label).join(' + ').replace(/[.?!]$/, (m) => m)}${/[.?!]$/.test(t.best.at(-1)?.label ?? '') ? '' : '.'} ${t.best[0]?.feedback ?? ''}`,
       lessonDayId: t.decision.lessonDayId,
     }));
 

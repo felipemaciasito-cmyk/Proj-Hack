@@ -106,7 +106,7 @@ export const HubScene = ({ selected, onSelect, reducedMotion, lowPower, onFailur
       renderer.domElement.style.height = `${h}px`;
       camera.aspect = w / h;
       // Recul de la caméra en portrait pour garder les 4 zones visibles.
-      camera.fov = w / h < 1 ? 52 : 38;
+      camera.fov = w / h < 0.8 ? 64 : w / h < 1.1 ? 52 : 38;
       camera.updateProjectionMatrix();
       requestRender();
     };

@@ -86,23 +86,23 @@ export const HubView = () => {
 
       {/* Contrôles 2D alternatifs : aucune dépendance au geste 3D ni au survol */}
       <div className="flex flex-col gap-2 border-t border-line/[0.06] bg-surface-1/80 p-3 sm:p-4 xl:flex-row xl:items-center xl:gap-3">
-        <div className="flex items-center gap-1.5">
-          <Button variant="ghost" size="sm" className="size-11 px-0" onClick={() => step(-1)} aria-label="Zone précédente">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <Button variant="ghost" size="sm" className="hidden size-11 px-0 sm:inline-flex" onClick={() => step(-1)} aria-label="Zone précédente">
             <ChevronLeft className="size-4" />
           </Button>
-          <div className="flex gap-1" role="group" aria-label="Choisir une zone">
+          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto" role="group" aria-label="Choisir une zone">
             {ZONES.map((z) => (
               <button
                 key={z.id}
                 onClick={() => setSelected(z.id)}
                 aria-pressed={selected === z.id}
-                className={cn('h-11 rounded-lg px-2.5 text-sm transition-colors sm:px-3', selected === z.id ? 'bg-surface-3 text-ink' : 'text-ink-muted hover:text-ink')}
+                className={cn('h-11 shrink-0 rounded-lg px-2.5 text-sm transition-colors sm:px-3', selected === z.id ? 'bg-surface-3 text-ink' : 'text-ink-muted hover:text-ink')}
               >
                 {z.title.split(' ')[0]}
               </button>
             ))}
           </div>
-          <Button variant="ghost" size="sm" className="size-11 px-0" onClick={() => step(1)} aria-label="Zone suivante">
+          <Button variant="ghost" size="sm" className="hidden size-11 px-0 sm:inline-flex" onClick={() => step(1)} aria-label="Zone suivante">
             <ChevronRight className="size-4" />
           </Button>
         </div>

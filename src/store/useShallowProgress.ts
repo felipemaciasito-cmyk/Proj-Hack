@@ -17,6 +17,7 @@ export const useShallowProgress = (): ProgressData =>
       cyber: s.cyber,
       simActive: s.simActive,
       simHistory: s.simHistory,
+      simArchive: s.simArchive,
       confidence: s.confidence,
       visits: s.visits,
     })),
