@@ -47,7 +47,7 @@ export const JsonInspector = () => {
 
   return (
     <div className="space-y-4">
-      <section className="panel grid gap-4 p-5 lg:grid-cols-2" aria-labelledby="inspector-title">
+      <section className="panel grid grid-cols-1 gap-4 p-5 lg:grid-cols-2" aria-labelledby="inspector-title">
         <div className="space-y-3">
           <h2 id="inspector-title" className="font-semibold">Éditeur avec validation en direct</h2>
           <CodeEditor value={text} onChange={setText} lang="json" label="JSON à inspecter" minRows={14} errorLine={parsed.ok ? undefined : parsed.error.line} />
@@ -65,7 +65,7 @@ export const JsonInspector = () => {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <section className="panel space-y-3 p-5" aria-labelledby="json01">
           <div className="flex items-start justify-between gap-2">
             <h2 id="json01" className="font-semibold">JSON-01 — Lire un objet</h2>

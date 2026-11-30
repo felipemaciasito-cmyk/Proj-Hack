@@ -26,7 +26,7 @@ export const AcademyPage = () => {
           </div>
         }
       />
-      <ol className="grid gap-3 md:grid-cols-2">
+      <ol className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {CURRICULUM.map((day) => {
           const p = dayProgress(day, data);
           const current = data.activeDayId === day.id;

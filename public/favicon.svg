@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 120 120">
+<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232a32"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
+<pattern id="g" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width=".5"/></pattern></defs>
+<rect width="120" height="120" rx="27" fill="url(#t)"/><rect width="120" height="120" rx="27" fill="url(#g)"/>
+<svg x="14" y="14" width="92" height="92" viewBox="0 0 64 64"><g stroke="#7dd3e0" stroke-width="2.6" stroke-linecap="round" opacity=".55"><path d="M15 15L24.5 24.5M49 15L39.5 24.5M49 49L39.5 39.5M15 49L24.5 39.5"/></g><polygon points="32,19 43.3,25.5 43.3,38.5 32,45 20.7,38.5 20.7,25.5" fill="none" stroke="#7dd3e0" stroke-width="3.2" stroke-linejoin="round"/><polygon points="32,25.5 37.5,32 32,38.5 26.5,32" fill="#7dd3e0"/><g fill="#e9ecef"><circle cx="13" cy="13" r="4.2"/><circle cx="51" cy="13" r="4.2"/><circle cx="51" cy="51" r="4.2"/><circle cx="13" cy="51" r="4.2"/></g></svg></svg>

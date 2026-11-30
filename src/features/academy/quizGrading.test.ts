@@ -16,7 +16,8 @@ describe('quiz grading', () => {
   it('every curriculum quiz is solvable and every single answer exists', () => {
     for (const day of CURRICULUM) {
       const all = [...day.quiz, ...[day.guided, day.autonomous].flatMap((e) => (e.kind === 'quiz' ? e.questions : []))];
-      expect(day.quiz.length, day.id).toBeGreaterThanOrEqual(2);
+      expect(day.quiz.length, day.id).toBeGreaterThanOrEqual(3);
+      expect(day.quiz.length, day.id).toBeLessThanOrEqual(5);
       for (const q of all) {
         if (q.kind === 'single') expect(q.options.map((o) => o.id), `${day.id}/${q.id}`).toContain(q.answer);
         expect(gradeQuestion(q, perfect(q)).correct, `${day.id}/${q.id}`).toBe(true);

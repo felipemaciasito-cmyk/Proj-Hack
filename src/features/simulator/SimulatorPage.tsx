@@ -78,7 +78,7 @@ export const SimulatorPage = () => {
       <section aria-labelledby="sc-title">
         <SectionTitle>1 · Scénario</SectionTitle>
         <h2 id="sc-title" className="sr-only">Choisir un scénario</h2>
-        <div role="radiogroup" aria-labelledby="sc-title" className="grid gap-3 md:grid-cols-2">
+        <div role="radiogroup" aria-labelledby="sc-title" className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {SCENARIOS.map((s) => {
             const best = data.simHistory.filter((r) => r.scenarioId === s.id && r.ranked).reduce((m, r) => Math.max(m, r.total), -1);
             return (
@@ -96,11 +96,11 @@ export const SimulatorPage = () => {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section aria-labelledby="mode-title">
           <SectionTitle>2 · Mode</SectionTitle>
           <h2 id="mode-title" className="sr-only">Mode</h2>
-          <div role="radiogroup" aria-labelledby="mode-title" className="grid gap-2 sm:grid-cols-3">
+          <div role="radiogroup" aria-labelledby="mode-title" className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {MODES.map((m) => (
               <Choice key={m.id} selected={mode === m.id} onClick={() => setMode(m.id)} className="p-4">
                 <span className="block font-medium">{m.label}</span>
@@ -125,7 +125,7 @@ export const SimulatorPage = () => {
         <section aria-labelledby="role-title">
           <SectionTitle>3 · Ton rôle</SectionTitle>
           <h2 id="role-title" className="sr-only">Rôle</h2>
-          <div role="radiogroup" aria-labelledby="role-title" className="grid gap-2 sm:grid-cols-2">
+          <div role="radiogroup" aria-labelledby="role-title" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {(Object.keys(ROLES) as RoleId[]).map((r) => (
               <Choice key={r} selected={role === r} onClick={() => setRole(r)} className="p-4">
                 <span className="block font-medium">{ROLES[r].label}</span>

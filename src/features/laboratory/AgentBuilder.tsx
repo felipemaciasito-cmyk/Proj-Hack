@@ -13,21 +13,15 @@ import { checkAg01, checkAg02, checkAg03, type MissionCheck } from './missions';
 import type { LabTaskId } from '@/content/types';
 
 const Toggle = ({ checked, onChange, label, detail }: { checked: boolean; onChange: (v: boolean) => void; label: string; detail: string }) => (
-  <label className="flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl px-1 py-2">
-    <button
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={cn('relative mt-0.5 h-6 w-10 shrink-0 rounded-full border transition-colors', checked ? 'border-accent/60 bg-accent/30' : 'border-line/[0.14] bg-surface-3')}
-    >
+  <button role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex min-h-[52px] w-full items-start gap-3 rounded-xl px-1 py-2 text-left">
+    <span aria-hidden className={cn('relative mt-0.5 h-6 w-10 shrink-0 rounded-full border transition-colors', checked ? 'border-accent/60 bg-accent/30' : 'border-line/[0.14] bg-surface-3')}>
       <span className={cn('absolute top-0.5 size-[18px] rounded-full transition-transform', checked ? 'translate-x-[18px] bg-accent' : 'translate-x-0.5 bg-ink-faint')} />
-      <span className="sr-only">{label}</span>
-    </button>
+    </span>
     <span>
       <span className="block text-sm font-medium">{label}</span>
       <span className="block text-xs leading-relaxed text-ink-muted">{detail}</span>
     </span>
-  </label>
+  </button>
 );
 
 export const AgentBuilder = () => {
@@ -79,7 +73,7 @@ export const AgentBuilder = () => {
   ];
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[400px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[400px_minmax(0,1fr)]">
       <section className="panel space-y-5 p-5" aria-labelledby="cfg-title">
         <div className="flex items-center justify-between gap-2">
           <h2 id="cfg-title" className="flex items-center gap-2 font-semibold"><Bot className="size-4 text-accent" aria-hidden /> Configuration</h2>
@@ -157,17 +151,17 @@ export const AgentBuilder = () => {
         <section className="panel space-y-3 p-5" aria-labelledby="run-title">
           <h2 id="run-title" className="font-semibold">Demande à « {config.name} »</h2>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <input value={request} onChange={(e) => setRequest(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && run()} aria-label="Demande" className="h-12 min-w-0 flex-1 rounded-xl border border-line/[0.12] bg-surface-2 px-3 text-[0.9375rem] outline-none focus:border-accent/50" />
+            <input value={request} onChange={(e) => setRequest(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && run()} aria-label="Demande" className="h-12 w-full min-w-0 sm:flex-1 rounded-xl border border-line/[0.12] bg-surface-2 px-3 text-[0.9375rem] outline-none focus:border-accent/50" />
             <Button variant="primary" size="lg" onClick={run} disabled={current?.status === 'awaiting_confirmation'}><Play className="size-4" /> Exécuter</Button>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {REQUEST_SUGGESTIONS.map((s) => (
-              <button key={s} onClick={() => setRequest(s)} className="max-w-full truncate rounded-lg border border-line/[0.08] px-2.5 py-1.5 text-xs text-ink-muted hover:text-ink">{s}</button>
+              <button key={s} onClick={() => setRequest(s)} className="min-h-[40px] max-w-full truncate rounded-lg border border-line/[0.08] px-3 text-xs text-ink-muted hover:text-ink">{s}</button>
             ))}
           </div>
         </section>
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
           <section className="panel p-5" aria-labelledby="trace-title">
             <SectionTitle aside={<span className="font-mono text-[0.625rem] text-ink-faint">{runs.length} exécution(s) cette session</span>}>Trace Viewer</SectionTitle>
             <h2 id="trace-title" className="sr-only">Trace d’exécution</h2>

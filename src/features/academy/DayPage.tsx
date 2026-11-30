@@ -114,7 +114,7 @@ export const DayPage = () => {
         actions={<Badge tone={progress.status === 'mastered' ? 'ok' : progress.status === 'masteredAssisted' ? 'accent' : progress.status === 'inProgress' ? 'warn' : 'neutral'}>{DAY_STATUS_LABEL[progress.status]}</Badge>}
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="panel-inset flex items-center gap-3 p-3.5 text-sm">
           <Clock className="size-4 text-ink-faint" aria-hidden />
           <span className="text-ink-muted">Durée indicative</span>
@@ -150,7 +150,7 @@ export const DayPage = () => {
 
       <div role="tabpanel" className="animate-fade">
         {tab === 'course' ? (
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
             <div className="space-y-4">
               {day.prerequisites.length ? (
                 <p className="text-sm text-ink-muted"><span className="text-ink-faint">Prérequis :</span> {day.prerequisites.join(' ')}</p>
@@ -226,13 +226,13 @@ export const DayPage = () => {
         ) : null}
 
         {tab === 'memo' ? (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Panel title="Fiche mémo">
               <ul className="space-y-2.5">
                 {day.memo.map((m) => (
                   <li key={m} className="flex gap-3 text-[0.9375rem] leading-relaxed">
                     <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden />
-                    {m}
+                    <span><RichText text={m} /></span>
                   </li>
                 ))}
               </ul>

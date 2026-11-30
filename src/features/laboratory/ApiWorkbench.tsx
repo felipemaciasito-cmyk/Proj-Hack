@@ -64,7 +64,7 @@ export const ApiWorkbench = () => {
   ];
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-4">
         <section className="panel space-y-4 p-5" aria-labelledby="req-title">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -83,7 +83,7 @@ export const ApiWorkbench = () => {
               <option>POST</option>
               <option>DELETE</option>
             </select>
-            <input value={url} onChange={(e) => setUrl(e.target.value)} aria-label="URL / endpoint" list="endpoints" autoCapitalize="off" autoCorrect="off" spellCheck={false} className="h-12 min-w-0 flex-1 rounded-xl border border-line/[0.12] bg-surface-2 px-3 font-mono text-sm outline-none focus:border-accent/50" />
+            <input value={url} onChange={(e) => setUrl(e.target.value)} aria-label="URL / endpoint" list="endpoints" autoCapitalize="off" autoCorrect="off" spellCheck={false} className="h-12 w-full min-w-0 rounded-xl sm:flex-1 border border-line/[0.12] bg-surface-2 px-3 font-mono text-sm outline-none focus:border-accent/50" />
             <datalist id="endpoints">{MOCK_ENDPOINTS.map((e) => <option key={e.path} value={e.path.replace('…', 'agent')} />)}</datalist>
             <Button variant="primary" size="lg" onClick={send} disabled={loading}>
               <Send className="size-4" /> {loading ? 'Envoi…' : 'Envoyer'}

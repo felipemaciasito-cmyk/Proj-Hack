@@ -18,7 +18,7 @@ export const CyberPage = () => {
       <InlineFeedback tone="info" title="Environnement strictement simulé">
         Aucun accès réseau, scan, exploit ou cible externe. Les secrets, fichiers, emails et clients sont fictifs ; les « envois » ne quittent jamais l’appareil.
       </InlineFeedback>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {CYBER_SCENARIOS.map((s) => {
           const r = data.cyber[s.id];
           return (

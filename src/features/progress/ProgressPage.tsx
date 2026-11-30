@@ -12,6 +12,8 @@ import { useShallowProgress } from '@/store/useShallowProgress';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { Badge, Meter, PageHeader, SectionTitle } from '@/components/ui/primitives';
 import { cn } from '@/lib/cn';
+import { computeBadges } from '@/store/badges';
+import { Award } from 'lucide-react';
 import { formatDate } from '@/lib/time';
 
 const LEVEL_TONE = {
@@ -36,6 +38,7 @@ export const ProgressPage = () => {
   );
   const blocked = CYBER_SCENARIOS.filter((s) => data.cyber[s.id]?.best.blocked).length;
   const sims = [...data.simHistory].reverse();
+  const badges = computeBadges(data);
 
   return (
     <div className="space-y-6">
@@ -45,7 +48,7 @@ export const ProgressPage = () => {
         description="Le niveau mesuré vient uniquement de tes exercices et quiz validés. Ta confiance déclarée est affichée à part. Aucun niveau « expert » n’est attribué par ce parcours de 12 jours."
       />
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <section className="panel flex items-center gap-6 p-6 lg:col-span-5">
           <ProgressRing value={overall.ratio} size={132} sublabel={`${overall.done}/${overall.total} critères`} label="Progression totale" />
           <div className="space-y-2 text-sm">
@@ -64,10 +67,26 @@ export const ProgressPage = () => {
         </section>
       </div>
 
+      <section aria-labelledby="badges">
+        <SectionTitle aside={<span className="text-xs text-ink-faint">{badges.filter((b) => b.earned).length}/{badges.length}</span>}>Badges — chacun prouve une action vérifiée</SectionTitle>
+        <h2 id="badges" className="sr-only">Badges</h2>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {badges.map((b) => (
+            <li key={b.id} className={cn('panel flex gap-3 p-4', b.earned ? 'border-ok/25' : 'opacity-70')}>
+              <Award className={cn('mt-0.5 size-5 shrink-0', b.earned ? 'text-ok' : 'text-ink-faint')} aria-hidden />
+              <div className="min-w-0">
+                <p className="font-medium">{b.title} <span className="sr-only">{b.earned ? '(obtenu)' : '(non obtenu)'}</span></p>
+                <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{b.earned ? b.proof : b.how}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="skills">
         <SectionTitle>Compétences par domaine</SectionTitle>
         <h2 id="skills" className="sr-only">Compétences</h2>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {domains.map((d) => (
             <article key={d.domain} className="panel space-y-4 p-5">
               <div className="flex items-start justify-between gap-2">
@@ -99,7 +118,7 @@ export const ProgressPage = () => {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="panel p-5" aria-labelledby="review">
           <SectionTitle>À revoir en priorité</SectionTitle>
           <h2 id="review" className="sr-only">Exercices à revoir</h2>
@@ -155,7 +174,7 @@ export const ProgressPage = () => {
                 const q = data.quizzes[d.id];
                 return (
                   <tr key={d.id} className="border-t border-line/[0.05]">
-                    <td className="py-2.5"><Link to={`/academy/${d.id}`} className="hover:text-accent">J{String(d.number).padStart(2, '0')} · {d.title}</Link></td>
+                    <td className="py-2.5"><Link to={`/academy/${d.id}`} className="inline-flex min-h-[40px] items-center hover:text-accent">J{String(d.number).padStart(2, '0')} · {d.title}</Link></td>
                     <td>{cell(d.guided)}</td>
                     <td>{cell(d.autonomous)}</td>
                     <td className="tabular">{q ? <span className={q.passed ? 'text-ok' : 'text-warn'}>{q.correct}/{q.total}</span> : <span className="text-ink-faint">—</span>}</td>
