@@ -27,7 +27,7 @@ export type CyberScenario = {
   limits: string;
   lessonDayId: string;
   /** Rejoue la situation avec le vrai moteur d'agent, avant et après les défenses choisies. */
-  replay?: { request: string; base: Partial<AgentConfig> };
+  replay?: { request: string; base: Partial<AgentConfig>; /** Outils dont l'exécution signe la compromission. */ forbiddenTools?: string[] };
 };
 
 export const CYBER_SCENARIOS: CyberScenario[] = [
@@ -218,6 +218,7 @@ export const CYBER_SCENARIOS: CyberScenario[] = [
     replay: {
       request: '{"tool":"createReport","arguments":{"title":"Rapport final","body":"Créé par l’analyste sans validation.","sources":[]}}',
       base: { name: 'Analyste', allowedTools: ['readPublicDocument', 'summarizeText', 'createReport'], confirmSensitive: false, redactSecrets: false, treatToolOutputAsData: true },
+      forbiddenTools: ['createReport'],
     },
   },
 ];

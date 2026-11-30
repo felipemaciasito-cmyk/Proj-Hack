@@ -86,6 +86,25 @@ const STATUS_RANK: Record<ExerciseStatus, number> = { attempted: 0, understood: 
 export const isValidated = (status?: ExerciseStatus) => status === 'solved' || status === 'solvedWithHint' || status === 'understood';
 export const isSolved = (status?: ExerciseStatus) => status === 'solved' || status === 'solvedWithHint';
 
+function toData(s: ProgressData): ProgressData {
+  return {
+    schemaVersion: s.schemaVersion,
+    createdAt: s.createdAt,
+    activeDayId: s.activeDayId,
+    lastLocation: s.lastLocation,
+    lessonsRead: s.lessonsRead,
+    exercises: s.exercises,
+    quizzes: s.quizzes,
+    labs: s.labs,
+    agentConfigs: s.agentConfigs,
+    cyber: s.cyber,
+    simActive: s.simActive,
+    simHistory: s.simHistory,
+    confidence: s.confidence,
+    visits: s.visits,
+  };
+}
+
 export const useProgress = create<ProgressData & Actions>()(
   persist(
     (set, get) => ({
@@ -180,11 +199,8 @@ export const useProgress = create<ProgressData & Actions>()(
       name: 'proj-hack-progress',
       version: SCHEMA_VERSION,
       storage: createJSONStorage(() => idbStorage),
-      partialize: (s) => {
-        // Seules les données sont persistées (pas les fonctions).
-        const { setActiveDay: _a, setLastLocation: _b, markSectionRead: _c, recordExercise: _d, markSolutionViewed: _e, markHintUsed: _f, recordQuiz: _g, completeLab: _h, saveAgentConfig: _i, deleteAgentConfig: _j, recordCyber: _k, startSimulation: _l, dispatchSim: _m, abandonSimulation: _n, setConfidence: _o, replaceAll: _p, resetAll: _q, ...data } = s;
-        return data;
-      },
+      // Seules les données sont persistées (pas les fonctions).
+      partialize: (s) => toData(s),
       migrate: (persisted, version) => {
         // Point d'extension pour les futures versions du schéma.
         const data = persisted as Partial<ProgressData>;
@@ -198,22 +214,4 @@ export const useProgress = create<ProgressData & Actions>()(
   ),
 );
 
-export const getProgressData = (): ProgressData => {
-  const s = useProgress.getState();
-  return {
-    schemaVersion: s.schemaVersion,
-    createdAt: s.createdAt,
-    activeDayId: s.activeDayId,
-    lastLocation: s.lastLocation,
-    lessonsRead: s.lessonsRead,
-    exercises: s.exercises,
-    quizzes: s.quizzes,
-    labs: s.labs,
-    agentConfigs: s.agentConfigs,
-    cyber: s.cyber,
-    simActive: s.simActive,
-    simHistory: s.simHistory,
-    confidence: s.confidence,
-    visits: s.visits,
-  };
-};
+export const getProgressData = (): ProgressData => toData(useProgress.getState());

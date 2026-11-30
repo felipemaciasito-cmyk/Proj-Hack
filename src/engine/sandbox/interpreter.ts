@@ -522,9 +522,9 @@ class Interpreter {
       case '**': return Number(a) ** Number(b);
       case '===': return a === b;
       case '!==': return a !== b;
-      // eslint-disable-next-line eqeqeq
+       
       case '==': return a == b;
-      // eslint-disable-next-line eqeqeq
+       
       case '!=': return a != b;
       case '<': return (a as number) < (b as number);
       case '>': return (a as number) > (b as number);

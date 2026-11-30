@@ -42,6 +42,8 @@ body {
   overscroll-behavior-y: none;
 }
 
+code, pre, kbd, textarea, .font-mono { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }
+
 ::selection { background: rgb(var(--accent) / 0.3); }
 
 :focus-visible {
