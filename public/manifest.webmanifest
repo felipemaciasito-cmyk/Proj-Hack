@@ -1,0 +1,16 @@
+{
+  "name": "PROJ HACK — formation IA & cybersécurité",
+  "short_name": "PROJ HACK",
+  "description": "12 jours de cours, laboratoire d’agents, cyber range et simulateur de hackathon. Fonctionne en local.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#0d0f12",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

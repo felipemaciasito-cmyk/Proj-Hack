@@ -7,14 +7,11 @@ import { useProgress } from '@/store/progress';
 import { NAV_ITEMS } from './navigation';
 import { CommandPalette, useCommandPalette } from './CommandPalette';
 import { ToastViewport } from '@/components/feedback/feedback';
+import { LogoMark } from '@/components/brand/LogoMark';
 
 const Logo = ({ compact }: { compact?: boolean }) => (
   <NavLink to="/" className="flex items-center gap-2.5 rounded-lg" aria-label="PROJ HACK — Tour de contrôle">
-    <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden>
-      <rect width="32" height="32" rx="8" fill="rgb(var(--surface-2))" stroke="rgb(var(--line) / 0.1)" />
-      <path d="M10 23V9h7a5 5 0 0 1 0 10h-7" fill="none" stroke="rgb(var(--accent))" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="22.5" cy="23" r="1.6" fill="rgb(var(--accent))" />
-    </svg>
+    <LogoMark size={32} />
     {!compact ? (
       <span className="leading-none">
         <span className="block text-[0.9375rem] font-semibold tracking-[0.12em]">PROJ HACK</span>
