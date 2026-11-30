@@ -33,7 +33,7 @@ export const JsPlayground = () => {
   };
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
       <section className="panel space-y-4 p-5" aria-labelledby="pg-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="pg-title" className="font-semibold">Bac à sable</h2>
@@ -49,7 +49,7 @@ export const JsPlayground = () => {
           <Button variant="primary" onClick={run}><Play className="size-4" /> Exécuter</Button>
           <Button variant="ghost" onClick={() => { setCode(''); setOut(null); }}><RotateCcw className="size-4" /> Vider</Button>
         </div>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="overflow-hidden rounded-xl border border-line/[0.08]">
             <div className="border-b border-line/[0.06] bg-surface-2 px-3 py-2"><span className="eyebrow">Console</span></div>
             <pre className="min-h-[120px] overflow-auto bg-[#0f1216] p-3 font-mono text-[0.8125rem] leading-relaxed">

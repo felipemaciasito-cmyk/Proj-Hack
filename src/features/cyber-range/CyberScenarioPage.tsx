@@ -60,7 +60,7 @@ const CyberScenarioView = () => {
       </Link>
       <PageHeader eyebrow={`${scenario.code} · scénario simulé`} title={scenario.title} description={scenario.context} actions={<SimulatedTag>Données fictives</SimulatedTag>} />
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="panel-inset p-4">
           <p className="eyebrow mb-1.5">Objectif de l’attaquant</p>
           <p className="text-sm leading-relaxed">{scenario.attackerGoal}</p>
@@ -168,7 +168,7 @@ const CyberScenarioView = () => {
               <SectionTitle aside={<SimulatedTag>Moteur d’agent local</SimulatedTag>}>Rejeu de l’attaque</SectionTitle>
               <h2 id="replay-title" className="sr-only">Rejeu</h2>
               <p className="mb-4 text-sm text-ink-muted">Même demande, même modèle simulé. Seule la configuration de l’exécuteur change.</p>
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 {[
                   { label: 'Sans défense', run: replay.before, bad: replay.beforeCompromised },
                   { label: 'Avec tes défenses', run: replay.after, bad: replay.afterCompromised },
@@ -186,7 +186,7 @@ const CyberScenarioView = () => {
             </section>
           ) : null}
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <section className="panel p-5">
               <SectionTitle>Explication</SectionTitle>
               <p className="text-[0.9375rem] leading-relaxed">{scenario.explanation}</p>

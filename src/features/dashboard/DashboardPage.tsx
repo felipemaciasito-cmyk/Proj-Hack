@@ -51,7 +51,7 @@ export const DashboardPage = () => {
         description="Ton poste d’orientation : où tu en es, quoi faire maintenant, et l’accès direct aux quatre espaces du laboratoire."
       />
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <HubView />
         </div>
@@ -95,9 +95,9 @@ export const DashboardPage = () => {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <section className="panel p-5 lg:col-span-4" aria-labelledby="progress-title">
-          <SectionTitle aside={<Link to="/progress" className="text-xs text-ink-muted hover:text-ink">Détail →</Link>}>Progression mesurée</SectionTitle>
+          <SectionTitle aside={<Link to="/progress" className="-my-3 inline-flex min-h-[44px] items-center px-1 text-xs text-ink-muted hover:text-ink">Détail →</Link>}>Progression mesurée</SectionTitle>
           <h2 id="progress-title" className="sr-only">Progression</h2>
           <div className="flex items-center gap-5">
             <ProgressRing value={overall.ratio} size={112} sublabel={`${overall.mastered}/12 j`} label="Progression totale" />
@@ -157,7 +157,7 @@ export const DashboardPage = () => {
       </div>
 
       <section aria-labelledby="program-title" className="panel p-5">
-        <SectionTitle aside={<Link to="/academy" className="text-xs text-ink-muted hover:text-ink">Programme complet →</Link>}>Aperçu du programme</SectionTitle>
+        <SectionTitle aside={<Link to="/academy" className="-my-3 inline-flex min-h-[44px] items-center px-1 text-xs text-ink-muted hover:text-ink">Programme complet →</Link>}>Aperçu du programme</SectionTitle>
         <h2 id="program-title" className="sr-only">Aperçu du programme</h2>
         <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {CURRICULUM.map((d) => {

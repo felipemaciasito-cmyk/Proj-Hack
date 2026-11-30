@@ -58,7 +58,7 @@ export const DebriefPage = () => {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <section className="panel flex flex-col items-center justify-center gap-4 p-6 lg:col-span-4" aria-label="Score total">
           <ProgressRing value={result.total / 100} size={168} stroke={8} sublabel="score / 100" label="Score total" tone={result.total >= 70 ? 'ok' : 'accent'} />
           {delta !== null ? (
@@ -97,7 +97,7 @@ export const DebriefPage = () => {
 
       {debrief ? (
         <>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <section className="panel p-5">
               <SectionTitle>Points forts</SectionTitle>
               {debrief.strengths.length ? (
@@ -127,7 +127,7 @@ export const DebriefPage = () => {
             <SectionTitle>Trois améliorations prioritaires</SectionTitle>
             <h2 id="improve" className="sr-only">Améliorations</h2>
             {debrief.improvements.length === 0 ? <InlineFeedback tone="ok" title="Toutes tes décisions étaient optimales">Essaie le mode compétition ou un autre rôle.</InlineFeedback> : (
-              <ol className="grid gap-3 md:grid-cols-3">
+              <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 {debrief.improvements.map((imp, i) => (
                   <li key={imp.title + i} className="panel-inset flex flex-col gap-2 p-4">
                     <span className="tabular font-mono text-xs text-ink-faint">{String(i + 1).padStart(2, '0')} · {imp.title}</span>
@@ -146,7 +146,7 @@ export const DebriefPage = () => {
               {debrief.timeline.map((t) => {
                 const q = QUALITY[t.quality];
                 return (
-                  <li key={t.decision.id + (t.event?.id ?? '')} className="grid gap-2 border-b border-line/[0.04] pb-3 last:border-0 sm:grid-cols-[88px_minmax(0,1fr)_auto]">
+                  <li key={t.decision.id + (t.event?.id ?? '')} className="grid grid-cols-1 gap-2 border-b border-line/[0.04] pb-3 last:border-0 sm:grid-cols-[88px_minmax(0,1fr)_auto]">
                     <span className="tabular font-mono text-xs text-ink-faint">T+{String(t.simMinute).padStart(2, '0')} · {PHASE_LABELS[t.decision.phase].split(' ')[0]}</span>
                     <div className="min-w-0">
                       <p className="text-sm font-medium">{t.event ? `${t.event.title} — ` : ''}{t.decision.title}</p>
@@ -179,7 +179,7 @@ export const DebriefPage = () => {
       <section className="panel p-5" aria-labelledby="rules">
         <SectionTitle>Comment le score est calculé</SectionTitle>
         <h2 id="rules" className="sr-only">Barème</h2>
-        <div className="grid gap-4 text-sm leading-relaxed text-ink-muted md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 text-sm leading-relaxed text-ink-muted md:grid-cols-2">
           <div>
             <p>Chaque option de décision rapporte des points dans une ou plusieurs catégories. Ton score dans une catégorie = points obtenus ÷ points du meilleur choix possible, multiplié par le poids de la catégorie :</p>
             <ul className="mt-2 space-y-0.5">{(Object.keys(CATEGORY_WEIGHTS) as ScoreCategory[]).map((c) => <li key={c}>· {CATEGORY_LABELS[c]} : {CATEGORY_WEIGHTS[c]}</li>)}</ul>

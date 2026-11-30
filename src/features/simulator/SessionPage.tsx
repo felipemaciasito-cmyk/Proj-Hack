@@ -183,14 +183,14 @@ const Briefing = ({ session }: { session: SimSession }) => {
   const scenario = getScenario(session.scenarioId)!;
   const role = ROLES[session.role];
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
       <section className="panel space-y-5 p-6">
         <div>
           <p className="eyebrow mb-2">Brief du jury · Scénario {scenario.letter}</p>
           <h2 className="text-2xl font-semibold tracking-tight">{scenario.title}</h2>
           <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/90">{scenario.brief}</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {[
             { title: 'Objectifs', items: scenario.objectives },
             { title: 'Contraintes', items: scenario.constraints },
@@ -286,7 +286,7 @@ export const SessionPage = () => {
       ) : null}
 
       {isPlayable(session.phase) ? (
-        <div className={cn('grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]', session.paused && 'pointer-events-none opacity-40')}>
+        <div className={cn('grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]', session.paused && 'pointer-events-none opacity-40')}>
           <div className="space-y-4">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-lg font-semibold">{PHASE_LABELS[session.phase]}</h2>
